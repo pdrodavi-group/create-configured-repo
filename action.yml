@@ -1,0 +1,39 @@
+name: Create and Configure Repository
+description: Cria e configura um repositório GitHub com padrões da organização
+
+inputs:
+  repo_name:
+    description: Nome do repositório
+    required: true
+  visibility:
+    description: public ou private
+    required: true
+    default: private
+  owner:
+    description: Org ou usuário dono do repositório
+    required: true
+  token:
+    description: Token com permissão admin
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - name: Create repository
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+      run: |
+        gh repo create \
+          ${{ inputs.owner }}/${{ inputs.repo_name }} \
+          --${{ inputs.visibility }} \
+          --confirm \
+          --add-readme \
+          --description "Criado automaticamente via GitHub Action"
+
+    - name: Configure repository
+      shell: bash
+      env:
+        GH_TOKEN: ${{ inputs.token }}
+        REPO: ${{ inputs.owner }}/${{ inputs.repo_name }}
+      run: bash ${{ github.action_path }}/scripts/configure_repo.sh
