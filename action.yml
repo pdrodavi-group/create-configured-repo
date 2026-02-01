@@ -19,6 +19,12 @@ inputs:
 runs:
   using: composite
   steps:
+    - name: Debug gh auth
+      shell: bash
+      env:
+        GH_TOKEN: ${{ secrets.ADMIN_TOKEN_ORG }}
+      run: |
+        gh auth status
     - name: Create repository
       shell: bash
       env:
