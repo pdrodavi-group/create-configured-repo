@@ -22,7 +22,7 @@ runs:
     - name: Create repository
       shell: bash
       env:
-        GH_TOKEN: ${{ inputs.token }}
+        ADMIN_TOKEN_ORG: ${{ inputs.token }}
       run: |
         gh repo create \
           ${{ inputs.owner }}/${{ inputs.repo_name }} \
@@ -34,6 +34,6 @@ runs:
     - name: Configure repository
       shell: bash
       env:
-        GH_TOKEN: ${{ inputs.token }}
+        ADMIN_TOKEN_ORG: ${{ inputs.token }}
         REPO: ${{ inputs.owner }}/${{ inputs.repo_name }}
       run: bash ${{ github.action_path }}/scripts/configure_repo.sh
